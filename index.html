@@ -12,40 +12,31 @@
       --burgundy: #6b1529;
       --burgundy-deep: #430a18;
       --burgundy-soft: #8e243d;
-      --gold: #c9a25f;
-      --gold-light: #e5cb98;
-      --bg: #faf7f5;
+      --rose: #a8324c;
+      --bg: #ffffff;
       --surface: #ffffff;
-      --surface-2: #f4ecee;
+      --surface-2: #faf4f6;
       --text: #220b12;
       --muted: #6e525a;
-      --border: rgba(107, 21, 41, 0.14);
-      --shadow: 0 14px 36px rgba(67, 10, 24, 0.08);
-      --shadow-lg: 0 24px 60px rgba(67, 10, 24, 0.16);
+      --border: rgba(107, 21, 41, 0.16);
+      --shadow: 0 12px 32px rgba(67, 10, 24, 0.08);
+      --shadow-lg: 0 22px 54px rgba(67, 10, 24, 0.15);
       --danger: #b4233c;
-      --success: #1f7a53;
     }
 
     html.dark {
-      --bg: #17060b;
-      --surface: #250b13;
-      --surface-2: #33101b;
-      --text: #f9eff2;
-      --muted: #cfb8bf;
-      --border: rgba(229, 203, 152, 0.18);
-      --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.55);
+      --bg: #16050a;
+      --surface: #240a12;
+      --surface-2: #320f19;
+      --text: #fff5f7;
+      --muted: #d4b8c0;
+      --border: rgba(255, 196, 210, 0.18);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 26px 64px rgba(0, 0, 0, 0.55);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: "Tajawal", sans-serif;
@@ -53,49 +44,65 @@
       color: var(--text);
       min-height: 100vh;
       line-height: 1.7;
-      transition: background-color 0.45s ease, color 0.35s ease;
-      position: relative;
       overflow-x: hidden;
+      position: relative;
     }
 
-    body::before {
-      content: "";
+    /* قلوب عنابية تتطاير في الخلفية */
+    .hearts-bg {
       position: fixed;
-      inset: -20%;
-      z-index: -1;
+      inset: 0;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 15% 12%, rgba(107, 21, 41, 0.12), transparent 42%),
-        radial-gradient(circle at 86% 20%, rgba(201, 162, 95, 0.13), transparent 40%),
-        radial-gradient(circle at 50% 92%, rgba(107, 21, 41, 0.08), transparent 48%);
-      animation: ambientDrift 16s ease-in-out infinite alternate;
+      z-index: 0;
+      overflow: hidden;
     }
 
-    html.dark body::before {
-      background:
-        radial-gradient(circle at 18% 14%, rgba(142, 36, 61, 0.25), transparent 45%),
-        radial-gradient(circle at 84% 22%, rgba(201, 162, 95, 0.12), transparent 42%),
-        radial-gradient(circle at 50% 95%, rgba(67, 10, 24, 0.45), transparent 55%);
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      color: var(--burgundy);
+      opacity: 0;
+      filter: drop-shadow(0 4px 10px rgba(107, 21, 41, 0.16));
+      animation: floatHeart linear infinite;
+      user-select: none;
     }
 
-    @keyframes ambientDrift {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(0, -18px, 0) scale(1.04); }
+    html.dark .floating-heart {
+      color: #d95b77;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.85) rotate(-8deg);
+        opacity: 0;
+      }
+      12% { opacity: 0.24; }
+      50% { transform: translateY(-52vh) translateX(18px) scale(1.05) rotate(10deg); opacity: 0.2; }
+      88% { opacity: 0.14; }
+      100% {
+        transform: translateY(-108vh) translateX(-14px) scale(0.95) rotate(-6deg);
+        opacity: 0;
+      }
     }
 
     .container {
       width: min(1040px, 92vw);
       margin: 0 auto;
+      position: relative;
+      z-index: 1;
     }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.88);
       border-bottom: 1px solid var(--border);
+    }
+
+    html.dark .topbar {
+      background: rgba(22, 5, 10, 0.88);
     }
 
     .topbar-inner {
@@ -109,93 +116,66 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
-      color: var(--text);
+      color: var(--burgundy);
     }
 
+    html.dark .brand { color: #ffd6df; }
+
     .brand-mark {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 14px;
       background: linear-gradient(145deg, var(--burgundy), var(--burgundy-deep));
-      border: 1px solid rgba(229, 203, 152, 0.45);
+      color: #fff;
       display: grid;
       place-items: center;
-      color: var(--gold-light);
       font-family: "Amiri", serif;
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 700;
-      box-shadow: 0 8px 20px rgba(67, 10, 24, 0.22);
     }
 
     .brand-title {
       font-family: "Amiri", serif;
       font-size: 26px;
       font-weight: 700;
-      line-height: 1.1;
-      color: var(--burgundy);
-    }
-
-    html.dark .brand-title {
-      color: var(--gold-light);
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .icon-btn {
       position: relative;
-      height: 44px;
-      min-width: 44px;
+      height: 42px;
       padding: 0 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
+      gap: 6px;
       box-shadow: var(--shadow);
-      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
     }
 
-    .icon-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-    }
-
-    .sky-btn {
-      width: 46px;
-      padding: 0;
-      border-radius: 50%;
-    }
-
-    .sky-btn svg {
-      width: 21px;
-      height: 21px;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .sky-btn.spin svg {
-      transform: rotate(360deg) scale(1.12);
-    }
+    .icon-btn:hover { border-color: var(--burgundy); }
 
     .badge {
       position: absolute;
       top: -5px;
       left: -5px;
-      min-width: 21px;
-      height: 21px;
-      padding: 0 6px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
       border-radius: 999px;
       background: var(--danger);
       color: #fff;
@@ -204,263 +184,166 @@
       display: none;
       align-items: center;
       justify-content: center;
-      border: 2px solid var(--bg);
     }
-
-    .badge.show {
-      display: inline-flex;
-    }
+    .badge.show { display: inline-flex; }
 
     .hero {
-      padding: 46px 0 24px;
+      padding: 40px 0 18px;
       text-align: center;
-    }
-
-    .hero-emblem {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 18px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--burgundy);
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    html.dark .hero-emblem {
-      color: var(--gold-light);
     }
 
     .hero h1 {
       font-family: "Amiri", serif;
-      font-size: clamp(36px, 6vw, 56px);
-      font-weight: 700;
-      line-height: 1.2;
+      font-size: clamp(34px, 6vw, 52px);
       color: var(--burgundy);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    html.dark .hero h1 {
-      color: #fff;
-    }
+    html.dark .hero h1 { color: #ffe0e7; }
 
-    .hero p {
-      max-width: 610px;
-      margin: 0 auto 24px;
-      color: var(--muted);
-      font-size: 16px;
-    }
+    .hero p { color: var(--muted); max-width: 580px; margin: 0 auto 18px; }
 
-    .stats-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .stat-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .sync-note {
+      display: inline-block;
+      padding: 6px 14px;
       border-radius: 999px;
-      padding: 8px 18px;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: var(--shadow);
-    }
-
-    .stat-pill strong {
+      background: var(--surface-2);
       color: var(--burgundy);
-      font-size: 15px;
+      border: 1px solid var(--border);
     }
 
-    html.dark .stat-pill strong {
-      color: var(--gold-light);
-    }
+    html.dark .sync-note { color: #ffc5d3; }
 
-    .composer-wrap {
-      margin: 22px auto 34px;
-      max-width: 740px;
-    }
+    .composer-wrap { margin: 22px auto 28px; max-width: 720px; }
 
     .composer-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 28px;
+      border-radius: 26px;
+      padding: 26px;
       box-shadow: var(--shadow-lg);
-      position: relative;
-      overflow: hidden;
+      border-top: 4px solid var(--burgundy);
     }
 
-    .composer-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      inset-inline: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--burgundy), var(--gold), var(--burgundy));
-    }
-
-    .field-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 640px) {
-      .field-grid {
-        grid-template-columns: 1fr;
-      }
-      .composer-card {
-        padding: 20px;
-      }
-    }
+    .field { margin-bottom: 14px; }
 
     .field label {
       display: block;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--burgundy);
       margin-bottom: 6px;
     }
 
-    html.dark .field label {
-      color: var(--gold-light);
-    }
+    html.dark .field label { color: #ffc5d3; }
 
     .field input,
     .field textarea {
       width: 100%;
-      border-radius: 16px;
+      border-radius: 15px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       font-family: inherit;
       font-size: 15px;
-      padding: 13px 16px;
+      padding: 12px 15px;
       outline: none;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
     }
 
-    .field textarea {
-      min-height: 132px;
-      resize: vertical;
-      line-height: 1.8;
-    }
-
-    .field input:focus,
-    .field textarea:focus {
-      border-color: var(--burgundy);
-      background: var(--surface);
-      box-shadow: 0 0 0 4px rgba(107, 21, 41, 0.1);
-    }
-
-    html.dark .field input:focus,
-    html.dark .field textarea:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 4px rgba(201, 162, 95, 0.14);
-    }
+    .field textarea { min-height: 126px; resize: vertical; }
+    .field input:focus, .field textarea:focus { border-color: var(--burgundy); background: var(--surface); }
 
     .rules-box {
-      margin: 14px 0 18px;
-      padding: 14px 16px;
-      border-radius: 18px;
-      background: color-mix(in srgb, var(--burgundy) 6%, var(--surface-2));
-      border: 1px dashed rgba(107, 21, 41, 0.32);
+      margin: 12px 0 16px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px dashed rgba(107, 21, 41, 0.35);
       font-size: 13.5px;
     }
 
-    html.dark .rules-box {
-      background: rgba(201, 162, 95, 0.08);
-      border-color: rgba(229, 203, 152, 0.35);
-    }
-
-    .rules-title {
-      font-weight: 800;
-      color: var(--burgundy);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    html.dark .rules-title {
-      color: var(--gold-light);
-    }
-
-    .rules-list {
-      list-style: none;
-      display: grid;
-      gap: 4px;
-      color: var(--muted);
-    }
-
     .rules-check {
-      margin-top: 10px;
+      margin-top: 8px;
       display: flex;
       align-items: center;
       gap: 8px;
       font-weight: 700;
-      color: var(--text);
       cursor: pointer;
     }
 
-    .rules-check input {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--burgundy);
-      cursor: pointer;
-    }
+    .rules-check input { width: 17px; height: 17px; accent-color: var(--burgundy); }
 
     .composer-footer {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-    }
-
-    .char-counter {
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 700;
+      flex-wrap: wrap;
     }
 
     .submit-btn {
       border: none;
-      border-radius: 16px;
-      padding: 13px 28px;
+      border-radius: 14px;
+      padding: 12px 26px;
       background: linear-gradient(135deg, var(--burgundy), var(--burgundy-deep));
       color: #fff;
       font-family: inherit;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
+    }
+
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* قسم الأكثر تلقياً */
+    .top-names-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .top-names-title {
+      font-weight: 800;
+      color: var(--burgundy);
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    html.dark .top-names-title { color: #ffc5d3; }
+
+    .top-names-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .rank-chip {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      box-shadow: 0 12px 26px rgba(67, 10, 24, 0.28);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .submit-btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 32px rgba(67, 10, 24, 0.36);
-    }
-
-    .submit-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+    .rank-num {
+      background: var(--burgundy);
+      color: #fff;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
     }
 
     .toolbar {
@@ -469,14 +352,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    .search-box {
-      position: relative;
-      flex: 1 1 280px;
-      max-width: 440px;
-    }
+    .search-box { flex: 1 1 260px; max-width: 420px; }
 
     .search-box input {
       width: 100%;
@@ -487,32 +366,20 @@
       color: var(--text);
       font-family: inherit;
       font-size: 14.5px;
-      padding: 0 44px 0 18px;
+      padding: 0 18px;
       outline: none;
       box-shadow: var(--shadow);
     }
 
-    .search-box input:focus {
-      border-color: var(--burgundy);
-    }
-
-    .search-icon {
-      position: absolute;
-      right: 16px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      pointer-events: none;
-    }
-
-    .sort-tabs {
+    .tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       background: var(--surface);
       padding: 5px;
       border-radius: 999px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
+      flex-wrap: wrap;
     }
 
     .tab-btn {
@@ -522,78 +389,49 @@
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 700;
-      padding: 8px 16px;
+      padding: 8px 15px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .tab-btn.active {
-      background: var(--burgundy);
-      color: #fff;
-    }
+    .tab-btn.active { background: var(--burgundy); color: #fff; }
 
     .feed-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
-      gap: 18px;
-      margin-bottom: 56px;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 52px;
     }
 
     .msg-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 22px;
+      border-radius: 22px;
+      padding: 20px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
-      animation: cardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .msg-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(201, 162, 95, 0.55);
-      box-shadow: var(--shadow-lg);
-    }
-
-    @keyframes cardEnter {
-      from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      gap: 14px;
     }
 
     .msg-to {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 13px;
+      display: inline-block;
+      padding: 4px 12px;
       border-radius: 999px;
       background: var(--surface-2);
       color: var(--burgundy);
       font-size: 13px;
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       border: 1px solid var(--border);
     }
 
-    html.dark .msg-to {
-      color: var(--gold-light);
-    }
+    html.dark .msg-to { color: #ffc5d3; }
 
     .msg-body {
       font-family: "Amiri", serif;
       font-size: 21px;
-      line-height: 1.75;
-      color: var(--text);
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -602,37 +440,26 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       font-size: 12.5px;
       color: var(--muted);
-      padding-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
+      flex-wrap: wrap;
     }
 
-    .msg-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .msg-actions { display: flex; gap: 6px; }
 
     .action-chip {
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .action-chip:hover {
-      transform: scale(1.04);
-      border-color: var(--burgundy);
     }
 
     .action-chip.liked {
@@ -641,13 +468,7 @@
       color: var(--burgundy);
     }
 
-    html.dark .action-chip.liked {
-      background: rgba(201, 162, 95, 0.18);
-      border-color: var(--gold);
-      color: var(--gold-light);
-    }
-
-    .action-chip.report:hover {
+    .action-chip.delete-mine {
       border-color: var(--danger);
       color: var(--danger);
     }
@@ -655,43 +476,11 @@
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 54px 20px;
+      padding: 44px 18px;
       background: var(--surface);
       border: 1px dashed var(--border);
-      border-radius: 26px;
+      border-radius: 22px;
       color: var(--muted);
-    }
-
-    .footer {
-      border-top: 1px solid var(--border);
-      padding: 24px 0 36px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13.5px;
-    }
-
-    .footer-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 10px;
-    }
-
-    .link-btn {
-      background: none;
-      border: none;
-      color: var(--burgundy);
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    html.dark .link-btn {
-      color: var(--gold-light);
     }
 
     .modal-backdrop {
@@ -699,132 +488,70 @@
       inset: 0;
       z-index: 90;
       background: rgba(20, 4, 9, 0.65);
-      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-      animation: fadeIn 0.25s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-card {
-      width: min(560px, 100%);
+      width: min(540px, 100%);
       max-height: 88vh;
       overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 28px;
-      box-shadow: var(--shadow-lg);
+      border-radius: 24px;
+      padding: 24px;
       position: relative;
-      animation: modalPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes modalPop {
-      from { opacity: 0; transform: translateY(16px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      box-shadow: var(--shadow-lg);
     }
 
     .modal-close {
       position: absolute;
-      top: 18px;
-      left: 18px;
-      width: 38px;
-      height: 38px;
+      top: 14px;
+      left: 14px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 19px;
       cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    .modal-close:hover {
-      transform: rotate(90deg);
-      background: var(--burgundy);
-      color: #fff;
-    }
-
-    .quran-modal {
-      text-align: center;
-      border-color: rgba(201, 162, 95, 0.5);
-      background:
-        radial-gradient(circle at top, rgba(201, 162, 95, 0.14), transparent 62%),
-        var(--surface);
-    }
-
-    .quran-ornament {
-      font-family: "Amiri", serif;
-      color: var(--gold);
-      font-size: 22px;
-      margin-bottom: 8px;
-    }
-
-    .quran-verse {
-      font-family: "Amiri", serif;
-      font-size: clamp(26px, 4.5vw, 34px);
-      line-height: 1.9;
-      color: var(--burgundy);
-      font-weight: 700;
-      margin: 10px 0 12px;
-    }
-
-    html.dark .quran-verse {
-      color: var(--gold-light);
-    }
-
-    .quran-ref {
-      font-size: 14px;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 20px;
     }
 
     .btn-primary {
       border: none;
-      border-radius: 14px;
-      padding: 11px 22px;
-      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-deep));
+      border-radius: 12px;
+      padding: 10px 18px;
+      background: var(--burgundy);
       color: #fff;
       font-family: inherit;
-      font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .btn-danger {
       border: none;
-      border-radius: 12px;
-      padding: 9px 14px;
+      border-radius: 10px;
+      padding: 7px 12px;
       background: var(--danger);
       color: #fff;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .btn-ghost {
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 14px;
+      border-radius: 10px;
+      padding: 7px 12px;
       background: var(--surface-2);
       color: var(--text);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -832,198 +559,121 @@
     .report-item {
       border: 1px solid var(--border);
       background: var(--surface-2);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-
-    .report-reason {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--danger);
-      background: rgba(180, 35, 60, 0.12);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .report-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
     }
 
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       z-index: 120;
       background: var(--burgundy-deep);
       color: #fff;
-      border: 1px solid rgba(229, 203, 152, 0.45);
-      padding: 12px 22px;
+      padding: 11px 20px;
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
-      box-shadow: var(--shadow-lg);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
+  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="#">
         <div class="brand-mark">ب</div>
         <div class="brand-title">بَوْح</div>
       </a>
-
       <div class="topbar-actions">
-        <button class="icon-btn" id="openModBtn" type="button" aria-label="مراجعة البلاغات">
+        <button class="icon-btn" id="openModBtn" type="button">
           <span>البلاغات</span>
           <span class="badge" id="reportBadge">0</span>
         </button>
-
-        <button class="icon-btn sky-btn" id="themeToggle" type="button" aria-label="تبديل المظهر">
-          <svg id="skyIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
-        </button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تبديل المظهر">🌙</button>
       </div>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="hero-emblem">✦ مساحة بوح محفوظة ✦</div>
       <h1>اكتب ما لم يُقال</h1>
-      <p>أرسل رسالة لمن تحب أو تقصد دون أن تختفي، مع التزام تام بالاحترام وحفظ الكرامة.</p>
-
-      <div class="stats-row">
-        <div class="stat-pill">الرسائل المحفوظة: <strong id="totalCount">0</strong></div>
-        <div class="stat-pill">مجموع الإعجابات: <strong id="likesCount">0</strong></div>
-      </div>
+      <p>مساحة بوح عنابية محفوظة يراها الجميع باحترام.</p>
+      <div class="sync-note" id="syncStatus">وضع محلي (أضف Firebase لتظهر للجميع)</div>
     </section>
 
     <section class="composer-wrap">
       <form class="composer-card" id="messageForm" novalidate>
-        <div class="field-grid">
-          <div class="field">
-            <label for="recipientInput">لمن الرسالة؟</label>
-            <input id="recipientInput" type="text" maxlength="60" placeholder="اسم من تحب أو تقصده..." required />
-          </div>
-          <div class="field">
-            <label for="senderHintInput">صفة أو توقيع اختياري</label>
-            <input id="senderHintInput" type="text" maxlength="40" placeholder="مثال: عابر، صديق قديم..." />
-          </div>
+        <div class="field">
+          <label for="recipientInput">اسم الشخص المرسل إليه</label>
+          <input id="recipientInput" type="text" maxlength="60" placeholder="اكتب اسم الشخص هنا..." required />
         </div>
 
         <div class="field">
-          <label for="messageInput">نص الرسالة</label>
-          <textarea id="messageInput" maxlength="600" placeholder="اكتب رسالتك هنا بكل لطف وصدق..." required></textarea>
+          <label for="messageInput">الرسالة</label>
+          <textarea id="messageInput" maxlength="600" placeholder="اكتب رسالتك هنا..." required></textarea>
         </div>
 
         <div class="rules-box">
-          <div class="rules-title">شروط النشر والاحترام</div>
-          <ul class="rules-list">
-            <li>• يُمنع منعاً باتاً القذف أو السب أو التشهير أو الإساءة الشخصية.</li>
-            <li>• يُمنع نشر أرقام الهواتف أو الحسابات الخاصة أو أي معلومات تضر بالآخرين.</li>
-            <li>• تخضع الرسائل للمراجعة عند ورود بلاغ، ويحق للإدارة حذف أي مخالفة.</li>
-          </ul>
+          <div>شروط النشر: يُمنع القذف أو السب أو التشهير أو نشر أرقام التواصل، ويحق للإدارة حذف أي مخالفة.</div>
           <label class="rules-check">
             <input id="rulesCheckbox" type="checkbox" required />
-            <span>أتعهد بالالتزام بالشروط وأتحمل مسؤولية ما أكتب.</span>
+            <span>أوافق على شروط النشر وأتحمل مسؤولية رسالتي.</span>
           </label>
         </div>
 
         <div class="composer-footer">
-          <span class="char-counter" id="charCounter">0 / 600</span>
-          <button class="submit-btn" id="submitBtn" type="submit">إرسال وحفظ الرسالة</button>
+          <span id="charCounter" style="color: var(--muted); font-size: 13px; font-weight: 700;">0 / 600</span>
+          <button class="submit-btn" id="submitBtn" type="submit">إرسال الرسالة</button>
         </div>
       </form>
     </section>
 
+    <section class="top-names-card">
+      <div class="top-names-title">الأسماء الأكثر تلقياً للرسائل في بَوْح</div>
+      <div class="top-names-list" id="topNamesList"></div>
+    </section>
+
     <section class="toolbar">
       <div class="search-box">
-        <span class="search-icon">⌕</span>
-        <input id="searchInput" type="search" placeholder="ابحث باسم شخص أو كلمة في الرسائل..." />
+        <input id="searchInput" type="search" placeholder="اكتب اسمك هنا" />
       </div>
-
-      <div class="sort-tabs" role="tablist">
-        <button class="tab-btn active" data-sort="newest" type="button">الأحدث</button>
-        <button class="tab-btn" data-sort="likes" type="button">الأكثر إعجاباً</button>
+      <div class="tabs">
+        <button class="tab-btn active" data-view="all" type="button">الكل</button>
+        <button class="tab-btn" data-view="mine" type="button">رسائلي</button>
       </div>
     </section>
 
     <section class="feed-grid" id="messagesFeed"></section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-actions">
-        <button class="link-btn" id="reopenQuranBtn" type="button">عرض الآية الكريمة</button>
-        <button class="link-btn" id="footerModBtn" type="button">لوحة مراجعة البلاغات</button>
-      </div>
-      <div>بَوْح — جميع الرسائل محفوظة بشكل دائم</div>
-    </div>
-  </footer>
-
-  <div class="modal-backdrop open" id="quranModal" aria-modal="true" role="dialog">
-    <div class="modal-card quran-modal">
+  <div class="modal-backdrop open" id="quranModal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:center;">
       <button class="modal-close" id="closeQuranBtn" type="button" aria-label="إغلاق">×</button>
-      <div class="quran-ornament">❖ ﷽ ❖</div>
-      <p class="quran-verse">﴿ مَّا يَلْفِظُ مِن قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ ﴾</p>
-      <div class="quran-ref">سورة ق — الآية 18</div>
-      <button class="btn-primary" id="enterSiteBtn" type="button">دخول المساحة</button>
+      <p style="font-family:'Amiri',serif; font-size:30px; color:var(--burgundy); margin:10px 0 8px;">﴿ مَّا يَلْفِظُ مِن قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ ﴾</p>
+      <p style="color:var(--muted); margin-bottom:16px;">سورة ق — الآية 18</p>
+      <button class="btn-primary" id="enterSiteBtn" type="button">دخول بَوْح</button>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="reportModal" aria-modal="true" role="dialog">
-    <div class="modal-card">
-      <button class="modal-close" id="closeReportBtn" type="button" aria-label="إغلاق">×</button>
-      <h3 style="margin-bottom: 6px; font-family: 'Amiri', serif; font-size: 26px;">إبلاغ عن رسالة</h3>
-      <p style="color: var(--muted); font-size: 14px; margin-bottom: 14px;">سيتم إرسال البلاغ إلى لوحة المراجعة لتقرير الحذف أو الإبقاء.</p>
-      <form id="reportForm">
-        <div class="field" style="margin-bottom: 12px;">
-          <label for="reportReason">سبب البلاغ</label>
-          <select id="reportReason" style="width:100%; padding:12px 14px; border-radius:14px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-family:inherit;">
-            <option value="قذف أو سب">قذف أو سب</option>
-            <option value="إساءة أو تنمر">إساءة أو تنمر</option>
-            <option value="تشهير أو انتهاك خصوصية">تشهير أو انتهاك خصوصية</option>
-            <option value="محتوى غير لائق">محتوى غير لائق</option>
-          </select>
-        </div>
-        <div class="field" style="margin-bottom: 16px;">
-          <label for="reportNote">ملاحظة إضافية (اختياري)</label>
-          <textarea id="reportNote" rows="3" placeholder="وضح باختصار سبب البلاغ..."></textarea>
-        </div>
-        <button class="btn-primary" type="submit">إرسال البلاغ</button>
-      </form>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="modModal" aria-modal="true" role="dialog">
+  <div class="modal-backdrop" id="modModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <button class="modal-close" id="closeModBtn" type="button" aria-label="إغلاق">×</button>
-      <h3 style="margin-bottom: 6px; font-family: 'Amiri', serif; font-size: 26px;">لوحة مراجعة البلاغات</h3>
-
+      <h3 style="margin-bottom:10px; font-family:'Amiri',serif; font-size:26px;">لوحة مراجعة البلاغات</h3>
       <div id="modAuthBox">
-        <p style="color: var(--muted); font-size: 14px; margin-bottom: 14px;">أدخل رمز الدخول لمراجعة البلاغات وحذف المخالفات.</p>
-        <form id="modAuthForm" style="display: flex; gap: 10px;">
-          <input id="modPassInput" type="password" placeholder="رمز الدخول" required style="flex:1; padding:12px 14px; border-radius:14px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-family:inherit;" />
+        <form id="modAuthForm" style="display:flex; gap:8px;">
+          <input id="modPassInput" type="password" placeholder="رمز الدخول" required style="flex:1; padding:11px 14px; border-radius:12px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-family:inherit;" />
           <button class="btn-primary" type="submit">دخول</button>
         </form>
       </div>
-
-      <div id="modPanelBox" style="display: none; margin-top: 14px;">
+      <div id="modPanelBox" style="display:none; margin-top:12px;">
         <div id="reportsList"></div>
       </div>
     </div>
@@ -1034,26 +684,22 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore,
-      collection,
-      addDoc,
-      doc,
-      updateDoc,
-      deleteDoc,
-      onSnapshot,
-      query,
-      orderBy,
-      increment,
-      serverTimestamp
+      getFirestore, collection, addDoc, doc, updateDoc, deleteDoc,
+      onSnapshot, query, orderBy, increment, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const MOD_PASSCODE = "55335789090443";
-    const STORAGE_KEYS = {
-      theme: "bawah_theme_v1",
-      likes: "bawah_liked_ids_v1",
-      localMsgs: "bawah_local_msgs_v1",
-      localReports: "bawah_local_reports_v1"
+    const KEYS = {
+      theme: "bawah_theme_v2",
+      likes: "bawah_likes_v2",
+      mine: "bawah_my_msgs_v2",
+      senderId: "bawah_sender_id_v2",
+      localMsgs: "bawah_local_msgs_v2",
+      localReports: "bawah_local_reports_v2"
     };
+
+    const senderId = localStorage.getItem(KEYS.senderId) || ("u_" + Math.random().toString(36).slice(2, 10));
+    localStorage.setItem(KEYS.senderId, senderId);
 
     const firebaseConfig = window.__FIREBASE_CONFIG__ || null;
     let db = null;
@@ -1069,44 +715,39 @@
       }
     }
 
+    document.getElementById("syncStatus").textContent = useCloud
+      ? "متصل بقاعدة البيانات — الرسائل تظهر للجميع"
+      : "وضع محلي مؤقت — أضف Firebase لتظهر رسائل الجميع لبعض";
+
     const state = {
       messages: [],
       reports: [],
-      likedIds: new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.likes) || "[]")),
-      sortBy: "newest",
+      likedIds: new Set(JSON.parse(localStorage.getItem(KEYS.likes) || "[]")),
+      myIds: new Set(JSON.parse(localStorage.getItem(KEYS.mine) || "[]")),
+      view: "all",
       search: "",
-      pendingReportMsgId: null,
       modUnlocked: false
     };
 
     const els = {
+      heartsBg: document.getElementById("heartsBg"),
       themeToggle: document.getElementById("themeToggle"),
-      skyIcon: document.getElementById("skyIcon"),
       messageForm: document.getElementById("messageForm"),
       recipientInput: document.getElementById("recipientInput"),
-      senderHintInput: document.getElementById("senderHintInput"),
       messageInput: document.getElementById("messageInput"),
       rulesCheckbox: document.getElementById("rulesCheckbox"),
       charCounter: document.getElementById("charCounter"),
       submitBtn: document.getElementById("submitBtn"),
-      messagesFeed: document.getElementById("messagesFeed"),
-      totalCount: document.getElementById("totalCount"),
-      likesCount: document.getElementById("likesCount"),
+      topNamesList: document.getElementById("topNamesList"),
       searchInput: document.getElementById("searchInput"),
+      messagesFeed: document.getElementById("messagesFeed"),
       reportBadge: document.getElementById("reportBadge"),
       quranModal: document.getElementById("quranModal"),
       closeQuranBtn: document.getElementById("closeQuranBtn"),
       enterSiteBtn: document.getElementById("enterSiteBtn"),
-      reopenQuranBtn: document.getElementById("reopenQuranBtn"),
-      reportModal: document.getElementById("reportModal"),
-      closeReportBtn: document.getElementById("closeReportBtn"),
-      reportForm: document.getElementById("reportForm"),
-      reportReason: document.getElementById("reportReason"),
-      reportNote: document.getElementById("reportNote"),
       modModal: document.getElementById("modModal"),
-      closeModBtn: document.getElementById("closeModBtn"),
       openModBtn: document.getElementById("openModBtn"),
-      footerModBtn: document.getElementById("footerModBtn"),
+      closeModBtn: document.getElementById("closeModBtn"),
       modAuthBox: document.getElementById("modAuthBox"),
       modAuthForm: document.getElementById("modAuthForm"),
       modPassInput: document.getElementById("modPassInput"),
@@ -1115,109 +756,98 @@
       toast: document.getElementById("toast")
     };
 
+    // قلوب عنابية تتطاير
+    for (let i = 0; i < 16; i++) {
+      const h = document.createElement("span");
+      h.className = "floating-heart";
+      h.textContent = "♥";
+      h.style.left = `${(i * 6.5 + Math.random() * 4) % 98}%`;
+      h.style.fontSize = `${16 + Math.random() * 20}px`;
+      h.style.animationDuration = `${11 + Math.random() * 10}s`;
+      h.style.animationDelay = `${-Math.random() * 14}s`;
+      els.heartsBg.appendChild(h);
+    }
+
     function showToast(msg) {
       els.toast.textContent = msg;
       els.toast.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => els.toast.classList.remove("show"), 2600);
+      showToast._t = setTimeout(() => els.toast.classList.remove("show"), 2500);
     }
 
     function escapeHtml(str = "") {
       return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function formatTime(ts) {
-      const date = ts?.toDate ? ts.toDate() : new Date(ts || Date.now());
-      try {
-        return new Intl.DateTimeFormat("ar-SA", {
-          dateStyle: "medium",
-          timeStyle: "short"
-        }).format(date);
-      } catch (_) {
-        return date.toLocaleDateString();
-      }
-    }
-
-    function renderSkyIcon(isDark) {
-      if (isDark) {
-        els.skyIcon.innerHTML = `<circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"></path>`;
-      } else {
-        els.skyIcon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
-      }
+      const d = ts?.toDate ? ts.toDate() : new Date(ts || Date.now());
+      try { return new Intl.DateTimeFormat("ar-SA", { dateStyle: "medium", timeStyle: "short" }).format(d); }
+      catch (_) { return d.toLocaleDateString(); }
     }
 
     function initTheme() {
-      const saved = localStorage.getItem(STORAGE_KEYS.theme);
-      const isDark = saved === "dark";
+      const isDark = localStorage.getItem(KEYS.theme) === "dark";
       document.documentElement.classList.toggle("dark", isDark);
-      renderSkyIcon(isDark);
+      els.themeToggle.textContent = isDark ? "☀️" : "🌙";
     }
-
     els.themeToggle.addEventListener("click", () => {
       const isDark = !document.documentElement.classList.contains("dark");
       document.documentElement.classList.toggle("dark", isDark);
-      localStorage.setItem(STORAGE_KEYS.theme, isDark ? "dark" : "light");
-      renderSkyIcon(isDark);
-      els.skyIcon.parentElement.classList.add("spin");
-      setTimeout(() => els.skyIcon.parentElement.classList.remove("spin"), 580);
+      localStorage.setItem(KEYS.theme, isDark ? "dark" : "light");
+      els.themeToggle.textContent = isDark ? "☀️" : "🌙";
     });
 
-    function closeQuran() {
-      els.quranModal.classList.remove("open");
-    }
+    function closeQuran() { els.quranModal.classList.remove("open"); }
     els.closeQuranBtn.addEventListener("click", closeQuran);
     els.enterSiteBtn.addEventListener("click", closeQuran);
-    els.reopenQuranBtn.addEventListener("click", () => els.quranModal.classList.add("open"));
 
-    const forbiddenPatterns = [
-      /شرموط/i, /قحبة/i, /كلب/i, /حمار/i, /يلعن/i, /لعنة/i,
-      /يا\s*غبي/i, /تافه/i, /زبال/i, /عاهر/i, /منيوك/i, /ديوث/i,
-      /05\d{8}/, /\+?\d{10,14}/
-    ];
+    const forbidden = [/شرموط/i, /قحبة/i, /كلب/i, /حمار/i, /يلعن/i, /لعنة/i, /05\d{8}/, /\+?\d{10,14}/];
+    const hasViolation = (t) => forbidden.some((rx) => rx.test(t));
 
-    function hasViolation(text) {
-      return forbiddenPatterns.some((rx) => rx.test(text));
-    }
-
-    function loadLocalData() {
-      try {
-        state.messages = JSON.parse(localStorage.getItem(STORAGE_KEYS.localMsgs) || "[]");
-        state.reports = JSON.parse(localStorage.getItem(STORAGE_KEYS.localReports) || "[]");
-      } catch (_) {
-        state.messages = [];
-        state.reports = [];
-      }
-    }
-
-    function saveLocalData() {
-      localStorage.setItem(STORAGE_KEYS.localMsgs, JSON.stringify(state.messages));
-      localStorage.setItem(STORAGE_KEYS.localReports, JSON.stringify(state.reports));
+    function saveLocal() {
+      localStorage.setItem(KEYS.localMsgs, JSON.stringify(state.messages));
+      localStorage.setItem(KEYS.localReports, JSON.stringify(state.reports));
     }
 
     function subscribeData() {
       if (!useCloud) {
-        loadLocalData();
+        state.messages = JSON.parse(localStorage.getItem(KEYS.localMsgs) || "[]");
+        state.reports = JSON.parse(localStorage.getItem(KEYS.localReports) || "[]");
         renderAll();
         return;
       }
-
-      const msgQuery = query(collection(db, "messages"), orderBy("createdAt", "desc"));
-      onSnapshot(msgQuery, (snap) => {
+      onSnapshot(query(collection(db, "messages"), orderBy("createdAt", "desc")), (snap) => {
         state.messages = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         renderAll();
       });
-
-      const repQuery = query(collection(db, "reports"), orderBy("createdAt", "desc"));
-      onSnapshot(repQuery, (snap) => {
+      onSnapshot(query(collection(db, "reports"), orderBy("createdAt", "desc")), (snap) => {
         state.reports = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         renderBadge();
-        if (state.modUnlocked) renderReportsList();
+        if (state.modUnlocked) renderReports();
       });
+    }
+
+    function renderTopNames() {
+      const map = new Map();
+      state.messages.forEach((m) => {
+        const name = (m.recipient || "").trim();
+        if (!name) return;
+        map.set(name, (map.get(name) || 0) + 1);
+      });
+      const ranked = [...map.entries()].sort((a, b) => b[1] - a[1]);
+      if (!ranked.length) {
+        els.topNamesList.innerHTML = `<span style="color:var(--muted);font-size:13.5px;">لا توجد أسماء بعد.</span>`;
+        return;
+      }
+      els.topNamesList.innerHTML = ranked.map(([name, count], idx) => `
+        <button class="rank-chip" type="button" data-name="${escapeHtml(name)}">
+          <span class="rank-num">${idx + 1}</span>
+          <span>${escapeHtml(name)}</span>
+          <span style="color:var(--muted);">(${count})</span>
+        </button>
+      `).join("");
     }
 
     function renderBadge() {
@@ -1226,60 +856,35 @@
       els.reportBadge.classList.toggle("show", pending > 0);
     }
 
-    function renderStats() {
-      els.totalCount.textContent = String(state.messages.length);
-      const sumLikes = state.messages.reduce((acc, m) => acc + (Number(m.likes) || 0), 0);
-      els.likesCount.textContent = String(sumLikes);
-    }
-
     function renderFeed() {
-      const qText = state.search.trim().toLowerCase();
+      const q = state.search.trim().toLowerCase();
       let list = state.messages.filter((m) => {
-        if (!qText) return true;
-        return (
-          (m.recipient || "").toLowerCase().includes(qText) ||
-          (m.text || "").toLowerCase().includes(qText) ||
-          (m.hint || "").toLowerCase().includes(qText)
-        );
+        const isMine = state.myIds.has(m.id) || m.senderId === senderId;
+        if (state.view === "mine" && !isMine) return false;
+        if (!q) return true;
+        return (m.recipient || "").toLowerCase().includes(q) || (m.text || "").toLowerCase().includes(q);
       });
 
-      if (state.sortBy === "likes") {
-        list = [...list].sort((a, b) => (b.likes || 0) - (a.likes || 0));
-      } else {
-        list = [...list].sort((a, b) => {
-          const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : (a.createdAt || 0);
-          const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : (b.createdAt || 0);
-          return tb - ta;
-        });
-      }
-
       if (!list.length) {
-        els.messagesFeed.innerHTML = `<div class="empty-state">لا توجد رسائل مطابقة حالياً. كن أول من يكتب بوحه.</div>`;
+        els.messagesFeed.innerHTML = `<div class="empty-state">${state.view === "mine" ? "ليس لديك رسائل محفوظة هنا." : "لا توجد رسائل مطابقة."}</div>`;
         return;
       }
 
       els.messagesFeed.innerHTML = list.map((m) => {
+        const isMine = state.myIds.has(m.id) || m.senderId === senderId;
         const liked = state.likedIds.has(m.id);
-        const likesNum = Number(m.likes) || 0;
-        const hintHtml = m.hint ? ` <span style="opacity:.7;font-weight:500;">— ${escapeHtml(m.hint)}</span>` : "";
         return `
-          <article class="msg-card" data-id="${escapeHtml(m.id)}">
+          <article class="msg-card">
             <div>
-              <div class="msg-to">إلى: ${escapeHtml(m.recipient || "شخص ما")}${hintHtml}</div>
+              <div class="msg-to">إلى: ${escapeHtml(m.recipient || "")}</div>
               <div class="msg-body">${escapeHtml(m.text || "")}</div>
             </div>
-            <div>
-              <div class="msg-meta">
-                <span>${formatTime(m.createdAt)}</span>
-                <div class="msg-actions">
-                  <button class="action-chip like-btn ${liked ? "liked" : ""}" type="button" data-id="${escapeHtml(m.id)}">
-                    <span>♥</span>
-                    <span>${likesNum}</span>
-                  </button>
-                  <button class="action-chip report report-btn" type="button" data-id="${escapeHtml(m.id)}">
-                    بلاغ
-                  </button>
-                </div>
+            <div class="msg-meta">
+              <span>${formatTime(m.createdAt)}</span>
+              <div class="msg-actions">
+                <button class="action-chip like-btn ${liked ? "liked" : ""}" type="button" data-id="${escapeHtml(m.id)}">♥ ${Number(m.likes) || 0}</button>
+                <button class="action-chip report-btn" type="button" data-id="${escapeHtml(m.id)}">بلاغ</button>
+                ${isMine ? `<button class="action-chip delete-mine del-mine-btn" type="button" data-id="${escapeHtml(m.id)}">حذف رسالتي</button>` : ""}
               </div>
             </div>
           </article>
@@ -1288,7 +893,7 @@
     }
 
     function renderAll() {
-      renderStats();
+      renderTopNames();
       renderBadge();
       renderFeed();
     }
@@ -1300,202 +905,106 @@
     els.messageForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const recipient = els.recipientInput.value.trim();
-      const hint = els.senderHintInput.value.trim();
       const text = els.messageInput.value.trim();
-
-      if (!recipient || !text) {
-        showToast("يرجى تعبئة اسم المرسل إليه ونص الرسالة.");
-        return;
-      }
-      if (!els.rulesCheckbox.checked) {
-        showToast("يرجى الموافقة على شروط النشر أولاً.");
-        return;
-      }
-      if (hasViolation(`${recipient} ${hint} ${text}`)) {
-        showToast("تعذر النشر: الرسالة تحتوي على إساءة أو بيانات شخصية مخالفة.");
-        return;
-      }
+      if (!recipient || !text) return showToast("اكتب اسم الشخص والرسالة.");
+      if (!els.rulesCheckbox.checked) return showToast("وافق على شروط النشر أولاً.");
+      if (hasViolation(`${recipient} ${text}`)) return showToast("الرسالة تحتوي على محتوى مخالف.");
 
       els.submitBtn.disabled = true;
       try {
         if (useCloud) {
-          await addDoc(collection(db, "messages"), {
-            recipient,
-            hint,
-            text,
-            likes: 0,
-            createdAt: serverTimestamp()
+          const ref = await addDoc(collection(db, "messages"), {
+            recipient, text, likes: 0, senderId, createdAt: serverTimestamp()
           });
+          state.myIds.add(ref.id);
+          localStorage.setItem(KEYS.mine, JSON.stringify([...state.myIds]));
         } else {
-          state.messages.unshift({
-            id: `local_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-            recipient,
-            hint,
-            text,
-            likes: 0,
-            createdAt: Date.now()
-          });
-          saveLocalData();
+          const id = `m_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+          state.messages.unshift({ id, recipient, text, likes: 0, senderId, createdAt: Date.now() });
+          state.myIds.add(id);
+          localStorage.setItem(KEYS.mine, JSON.stringify([...state.myIds]));
+          saveLocal();
           renderAll();
         }
         els.messageForm.reset();
         els.charCounter.textContent = "0 / 600";
-        showToast("تم حفظ رسالتك بنجاح.");
-      } catch (_) {
-        showToast("حدث خطأ أثناء الحفظ.");
+        showToast("تم إرسال الرسالة.");
       } finally {
         els.submitBtn.disabled = false;
       }
+    });
+
+    els.topNamesList.addEventListener("click", (e) => {
+      const chip = e.target.closest(".rank-chip");
+      if (!chip) return;
+      els.searchInput.value = chip.dataset.name;
+      state.search = chip.dataset.name;
+      state.view = "all";
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === "all"));
+      renderFeed();
     });
 
     els.messagesFeed.addEventListener("click", async (e) => {
       const likeBtn = e.target.closest(".like-btn");
       if (likeBtn) {
         const id = likeBtn.dataset.id;
-        const alreadyLiked = state.likedIds.has(id);
-        const delta = alreadyLiked ? -1 : 1;
-
-        if (alreadyLiked) state.likedIds.delete(id);
-        else state.likedIds.add(id);
-        localStorage.setItem(STORAGE_KEYS.likes, JSON.stringify([...state.likedIds]));
-
+        const liked = state.likedIds.has(id);
+        const delta = liked ? -1 : 1;
+        liked ? state.likedIds.delete(id) : state.likedIds.add(id);
+        localStorage.setItem(KEYS.likes, JSON.stringify([...state.likedIds]));
         if (useCloud) {
-          try {
-            await updateDoc(doc(db, "messages", id), { likes: increment(delta) });
-          } catch (_) {}
+          await updateDoc(doc(db, "messages", id), { likes: increment(delta) }).catch(() => {});
         } else {
-          const target = state.messages.find((m) => m.id === id);
-          if (target) target.likes = Math.max(0, (Number(target.likes) || 0) + delta);
-          saveLocalData();
+          const m = state.messages.find((x) => x.id === id);
+          if (m) m.likes = Math.max(0, (Number(m.likes) || 0) + delta);
+          saveLocal();
           renderAll();
         }
         return;
       }
 
-      const reportBtn = e.target.closest(".report-btn");
-      if (reportBtn) {
-        state.pendingReportMsgId = reportBtn.dataset.id;
-        els.reportModal.classList.add("open");
-      }
-    });
-
-    els.closeReportBtn.addEventListener("click", () => els.reportModal.classList.remove("open"));
-
-    els.reportForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const msgId = state.pendingReportMsgId;
-      const msg = state.messages.find((m) => m.id === msgId);
-      if (!msg) return;
-
-      const payload = {
-        messageId: msgId,
-        recipient: msg.recipient || "",
-        messageText: msg.text || "",
-        reason: els.reportReason.value,
-        note: els.reportNote.value.trim(),
-        status: "pending",
-        createdAt: useCloud ? serverTimestamp() : Date.now()
-      };
-
-      try {
+      const delMineBtn = e.target.closest(".del-mine-btn");
+      if (delMineBtn) {
+        const id = delMineBtn.dataset.id;
+        if (!confirm("هل تريد حذف رسالتك نهائياً؟")) return;
+        state.myIds.delete(id);
+        localStorage.setItem(KEYS.mine, JSON.stringify([...state.myIds]));
         if (useCloud) {
-          await addDoc(collection(db, "reports"), payload);
+          await deleteDoc(doc(db, "messages", id)).catch(() => {});
         } else {
-          state.reports.unshift({ id: `rep_${Date.now()}`, ...payload });
-          saveLocalData();
-          renderBadge();
+          state.messages = state.messages.filter((x) => x.id !== id);
+          saveLocal();
+          renderAll();
         }
-        els.reportForm.reset();
-        els.reportModal.classList.remove("open");
-        showToast("تم إرسال البلاغ للمراجعة.");
-      } catch (_) {
-        showToast("تعذر إرسال البلاغ.");
-      }
-    });
-
-    function openModModal() {
-      els.modModal.classList.add("open");
-      if (state.modUnlocked) {
-        els.modAuthBox.style.display = "none";
-        els.modPanelBox.style.display = "block";
-        renderReportsList();
-      } else {
-        els.modAuthBox.style.display = "block";
-        els.modPanelBox.style.display = "none";
-      }
-    }
-
-    els.openModBtn.addEventListener("click", openModModal);
-    els.footerModBtn.addEventListener("click", openModModal);
-    els.closeModBtn.addEventListener("click", () => els.modModal.classList.remove("open"));
-
-    els.modAuthForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (els.modPassInput.value.trim() !== MOD_PASSCODE) {
-        showToast("رمز الدخول غير صحيح.");
-        return;
-      }
-      state.modUnlocked = true;
-      els.modAuthBox.style.display = "none";
-      els.modPanelBox.style.display = "block";
-      renderReportsList();
-    });
-
-    function renderReportsList() {
-      const pending = state.reports.filter((r) => r.status !== "dismissed");
-      if (!pending.length) {
-        els.reportsList.innerHTML = `<div class="empty-state" style="padding:26px;">لا توجد بلاغات بانتظار المراجعة.</div>`;
+        showToast("تم حذف رسالتك.");
         return;
       }
 
-      els.reportsList.innerHTML = pending.map((r) => `
-        <div class="report-item">
-          <div class="report-reason">${escapeHtml(r.reason || "بلاغ")}</div>
-          <div style="font-size:13px;font-weight:700;margin-bottom:4px;">إلى: ${escapeHtml(r.recipient || "غير محدد")}</div>
-          <div style="font-family:'Amiri',serif;font-size:19px;">${escapeHtml(r.messageText || "")}</div>
-          ${r.note ? `<div style="font-size:12.5px;color:var(--muted);margin-top:6px;">ملاحظة: ${escapeHtml(r.note)}</div>` : ""}
-          <div class="report-actions">
-            <button class="btn-danger" data-action="delete" data-report-id="${escapeHtml(r.id)}" data-msg-id="${escapeHtml(r.messageId)}" type="button">حذف الرسالة</button>
-            <button class="btn-ghost" data-action="dismiss" data-report-id="${escapeHtml(r.id)}" type="button">تجاهل البلاغ</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    els.reportsList.addEventListener("click", async (e) => {
-      const btn = e.target.closest("button[data-action]");
-      if (!btn) return;
-      const action = btn.dataset.action;
-      const reportId = btn.dataset.reportId;
-      const msgId = btn.dataset.msgId;
-
-      if (useCloud) {
-        try {
-          if (action === "delete") {
-            if (msgId) await deleteDoc(doc(db, "messages", msgId));
-            await deleteDoc(doc(db, "reports", reportId));
-            showToast("تم حذف الرسالة والبلاغ.");
-          } else {
-            await updateDoc(doc(db, "reports", reportId), { status: "dismissed" });
-            showToast("تم تجاهل البلاغ.");
-          }
-        } catch (_) {
-          showToast("تعذر تنفيذ الإجراء.");
-        }
-      } else {
-        if (action === "delete") {
-          state.messages = state.messages.filter((m) => m.id !== msgId);
-          state.reports = state.reports.filter((r) => r.id !== reportId);
-          showToast("تم حذف الرسالة والبلاغ.");
-        } else {
-          const rep = state.reports.find((r) => r.id === reportId);
-          if (rep) rep.status = "dismissed";
-          showToast("تم تجاهل البلاغ.");
-        }
-        saveLocalData();
-        renderAll();
-        renderReportsList();
+      const repBtn = e.target.closest(".report-btn");
+      if (repBtn) {
+        const id = repBtn.dataset.id;
+        const msg = state.messages.find((x) => x.id === id);
+        if (!msg) return;
+        const reason = prompt("سبب البلاغ:");
+        if (reason === null) return;
+        const payload = {
+          messageId: id, recipient: msg.recipient, messageText: msg.text,
+          reason: reason.trim() || "مخالفة", status: "pending",
+          createdAt: useCloud ? serverTimestamp() : Date.now()
+        };
+        if (useCloud) await addDoc(collection(db, "reports"), payload);
+        else { state.reports.unshift({ id: `r_${Date.now()}`, ...payload }); saveLocal(); renderBadge(); }
+        showToast("تم إرسال البلاغ.");
       }
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.view = btn.dataset.view;
+        renderFeed();
+      });
     });
 
     els.searchInput.addEventListener("input", (e) => {
@@ -1503,19 +1012,54 @@
       renderFeed();
     });
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.sortBy = btn.dataset.sort;
-        renderFeed();
-      });
+    els.openModBtn.addEventListener("click", () => {
+      els.modModal.classList.add("open");
+      if (state.modUnlocked) { els.modAuthBox.style.display = "none"; els.modPanelBox.style.display = "block"; renderReports(); }
+    });
+    els.closeModBtn.addEventListener("click", () => els.modModal.classList.remove("open"));
+
+    els.modAuthForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (els.modPassInput.value.trim() !== MOD_PASSCODE) return showToast("رمز الدخول غير صحيح.");
+      state.modUnlocked = true;
+      els.modAuthBox.style.display = "none";
+      els.modPanelBox.style.display = "block";
+      renderReports();
     });
 
-    [els.reportModal, els.modModal].forEach((modal) => {
-      modal.addEventListener("click", (e) => {
-        if (e.target === modal) modal.classList.remove("open");
-      });
+    function renderReports() {
+      const pending = state.reports.filter((r) => r.status !== "dismissed");
+      if (!pending.length) {
+        els.reportsList.innerHTML = `<p style="color:var(--muted);">لا توجد بلاغات.</p>`;
+        return;
+      }
+      els.reportsList.innerHTML = pending.map((r) => `
+        <div class="report-item">
+          <div><strong>إلى:</strong> ${escapeHtml(r.recipient)}</div>
+          <div><strong>السبب:</strong> ${escapeHtml(r.reason)}</div>
+          <p style="margin:6px 0;">${escapeHtml(r.messageText)}</p>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-danger" data-act="del" data-rid="${escapeHtml(r.id)}" data-mid="${escapeHtml(r.messageId)}" type="button">حذف الرسالة</button>
+            <button class="btn-ghost" data-act="dis" data-rid="${escapeHtml(r.id)}" type="button">تجاهل</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    els.reportsList.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-act]");
+      if (!btn) return;
+      const { act, rid, mid } = btn.dataset;
+      if (useCloud) {
+        if (act === "del") { if (mid) await deleteDoc(doc(db, "messages", mid)).catch(() => {}); await deleteDoc(doc(db, "reports", rid)); }
+        else await updateDoc(doc(db, "reports", rid), { status: "dismissed" });
+      } else {
+        if (act === "del") { state.messages = state.messages.filter((m) => m.id !== mid); state.reports = state.reports.filter((r) => r.id !== rid); }
+        else { const r = state.reports.find((x) => x.id === rid); if (r) r.status = "dismissed"; }
+        saveLocal();
+        renderAll();
+        renderReports();
+      }
     });
 
     initTheme();
