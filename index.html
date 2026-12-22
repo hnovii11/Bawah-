@@ -12,7 +12,6 @@
       --burgundy: #6b1529;
       --burgundy-deep: #430a18;
       --burgundy-soft: #8e243d;
-      --rose: #a8324c;
       --bg: #ffffff;
       --surface: #ffffff;
       --surface-2: #faf4f6;
@@ -48,7 +47,6 @@
       position: relative;
     }
 
-    /* قلوب عنابية تتطاير في الخلفية */
     .hearts-bg {
       position: fixed;
       inset: 0;
@@ -67,22 +65,14 @@
       user-select: none;
     }
 
-    html.dark .floating-heart {
-      color: #d95b77;
-    }
+    html.dark .floating-heart { color: #d95b77; }
 
     @keyframes floatHeart {
-      0% {
-        transform: translateY(0) translateX(0) scale(0.85) rotate(-8deg);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) translateX(0) scale(0.85) rotate(-8deg); opacity: 0; }
       12% { opacity: 0.24; }
       50% { transform: translateY(-52vh) translateX(18px) scale(1.05) rotate(10deg); opacity: 0.2; }
       88% { opacity: 0.14; }
-      100% {
-        transform: translateY(-108vh) translateX(-14px) scale(0.95) rotate(-6deg);
-        opacity: 0;
-      }
+      100% { transform: translateY(-108vh) translateX(-14px) scale(0.95) rotate(-6deg); opacity: 0; }
     }
 
     .container {
@@ -97,20 +87,19 @@
       top: 0;
       z-index: 40;
       backdrop-filter: blur(14px);
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       border-bottom: 1px solid var(--border);
     }
 
-    html.dark .topbar {
-      background: rgba(22, 5, 10, 0.88);
-    }
+    html.dark .topbar { background: rgba(22, 5, 10, 0.9); }
 
     .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 0;
+      padding: 12px 0;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -142,6 +131,37 @@
       font-weight: 700;
     }
 
+    .live-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stat-chip strong { color: var(--burgundy); }
+    html.dark .stat-chip strong { color: #ffc5d3; }
+
+    .online-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1f9d63;
+      box-shadow: 0 0 0 3px rgba(31, 157, 99, 0.2);
+    }
+
     .topbar-actions {
       display: flex;
       align-items: center;
@@ -151,7 +171,7 @@
 
     .icon-btn {
       position: relative;
-      height: 42px;
+      height: 40px;
       padding: 0 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
@@ -187,10 +207,7 @@
     }
     .badge.show { display: inline-flex; }
 
-    .hero {
-      padding: 40px 0 18px;
-      text-align: center;
-    }
+    .hero { padding: 40px 0 18px; text-align: center; }
 
     .hero h1 {
       font-family: "Amiri", serif;
@@ -201,20 +218,20 @@
 
     html.dark .hero h1 { color: #ffe0e7; }
 
-    .hero p { color: var(--muted); max-width: 580px; margin: 0 auto 18px; }
+    .hero p { color: var(--muted); max-width: 580px; margin: 0 auto 14px; }
 
-    .sync-note {
+    .hero-quote {
       display: inline-block;
-      padding: 6px 14px;
+      padding: 6px 18px;
       border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      background: var(--surface-2);
+      font-family: "Amiri", serif;
+      font-size: 18px;
       color: var(--burgundy);
+      background: var(--surface-2);
       border: 1px solid var(--border);
     }
 
-    html.dark .sync-note { color: #ffc5d3; }
+    html.dark .hero-quote { color: #ffd6df; }
 
     .composer-wrap { margin: 22px auto 28px; max-width: 720px; }
 
@@ -297,7 +314,6 @@
 
     .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    /* قسم الأكثر تلقياً */
     .top-names-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -316,11 +332,7 @@
 
     html.dark .top-names-title { color: #ffc5d3; }
 
-    .top-names-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .top-names-list { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .rank-chip {
       display: inline-flex;
@@ -333,6 +345,7 @@
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
+      color: var(--text);
     }
 
     .rank-num {
@@ -468,10 +481,7 @@
       color: var(--burgundy);
     }
 
-    .action-chip.delete-mine {
-      border-color: var(--danger);
-      color: var(--danger);
-    }
+    .action-chip.delete-mine { border-color: var(--danger); color: var(--danger); }
 
     .empty-state {
       grid-column: 1 / -1;
@@ -592,6 +602,13 @@
         <div class="brand-mark">ب</div>
         <div class="brand-title">بَوْح</div>
       </a>
+
+      <div class="live-stats" aria-label="إحصائيات الموقع">
+        <div class="stat-chip"><span class="online-dot"></span><span>المتصل الآن:</span><strong id="onlineCount">1</strong></div>
+        <div class="stat-chip"><span>الزوار:</span><strong id="visitorsCount">0</strong></div>
+        <div class="stat-chip"><span>الرسائل:</span><strong id="messagesCount">0</strong></div>
+      </div>
+
       <div class="topbar-actions">
         <button class="icon-btn" id="openModBtn" type="button">
           <span>البلاغات</span>
@@ -606,7 +623,7 @@
     <section class="hero">
       <h1>اكتب ما لم يُقال</h1>
       <p>مساحة بوح عنابية محفوظة يراها الجميع باحترام.</p>
-      <div class="sync-note" id="syncStatus">وضع محلي (أضف Firebase لتظهر للجميع)</div>
+      <div class="hero-quote">حروف تبقى… وأثر لا يُنسى</div>
     </section>
 
     <section class="composer-wrap">
@@ -685,7 +702,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getFirestore, collection, addDoc, doc, updateDoc, deleteDoc,
-      onSnapshot, query, orderBy, increment, serverTimestamp
+      onSnapshot, query, orderBy, increment, serverTimestamp, setDoc
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const MOD_PASSCODE = "55335789090443";
@@ -694,6 +711,8 @@
       likes: "bawah_likes_v2",
       mine: "bawah_my_msgs_v2",
       senderId: "bawah_sender_id_v2",
+      sessionVisited: "bawah_session_visited_v2",
+      localVisitors: "bawah_local_visitors_v2",
       localMsgs: "bawah_local_msgs_v2",
       localReports: "bawah_local_reports_v2"
     };
@@ -715,13 +734,11 @@
       }
     }
 
-    document.getElementById("syncStatus").textContent = useCloud
-      ? "متصل بقاعدة البيانات — الرسائل تظهر للجميع"
-      : "وضع محلي مؤقت — أضف Firebase لتظهر رسائل الجميع لبعض";
-
     const state = {
       messages: [],
       reports: [],
+      visitors: 0,
+      online: 1,
       likedIds: new Set(JSON.parse(localStorage.getItem(KEYS.likes) || "[]")),
       myIds: new Set(JSON.parse(localStorage.getItem(KEYS.mine) || "[]")),
       view: "all",
@@ -732,6 +749,9 @@
     const els = {
       heartsBg: document.getElementById("heartsBg"),
       themeToggle: document.getElementById("themeToggle"),
+      onlineCount: document.getElementById("onlineCount"),
+      visitorsCount: document.getElementById("visitorsCount"),
+      messagesCount: document.getElementById("messagesCount"),
       messageForm: document.getElementById("messageForm"),
       recipientInput: document.getElementById("recipientInput"),
       messageInput: document.getElementById("messageInput"),
@@ -756,7 +776,6 @@
       toast: document.getElementById("toast")
     };
 
-    // قلوب عنابية تتطاير
     for (let i = 0; i < 16; i++) {
       const h = document.createElement("span");
       h.className = "floating-heart";
@@ -811,6 +830,55 @@
       localStorage.setItem(KEYS.localReports, JSON.stringify(state.reports));
     }
 
+    function renderStats() {
+      els.messagesCount.textContent = String(state.messages.length);
+      els.visitorsCount.textContent = String(state.visitors);
+      els.onlineCount.textContent = String(Math.max(1, state.online));
+    }
+
+    function initPresenceAndVisitors() {
+      const countedInSession = sessionStorage.getItem(KEYS.sessionVisited) === "1";
+
+      if (!useCloud) {
+        let v = Number(localStorage.getItem(KEYS.localVisitors) || "0");
+        if (!countedInSession) {
+          v += 1;
+          localStorage.setItem(KEYS.localVisitors, String(v));
+          sessionStorage.setItem(KEYS.sessionVisited, "1");
+        }
+        state.visitors = v;
+        state.online = 1;
+        renderStats();
+        return;
+      }
+
+      const metaRef = doc(db, "meta", "stats");
+      if (!countedInSession) {
+        setDoc(metaRef, { visitors: increment(1) }, { merge: true }).catch(() => {});
+        sessionStorage.setItem(KEYS.sessionVisited, "1");
+      }
+      onSnapshot(metaRef, (snap) => {
+        state.visitors = Number(snap.data()?.visitors || 0);
+        renderStats();
+      });
+
+      const presenceRef = doc(db, "presence", senderId);
+      const beat = () => setDoc(presenceRef, { lastSeen: Date.now() }, { merge: true }).catch(() => {});
+      beat();
+      const timer = setInterval(beat, 25000);
+      window.addEventListener("beforeunload", () => {
+        clearInterval(timer);
+        deleteDoc(presenceRef).catch(() => {});
+      });
+
+      onSnapshot(collection(db, "presence"), (snap) => {
+        const now = Date.now();
+        const active = snap.docs.filter((d) => now - Number(d.data()?.lastSeen || 0) < 60000).length;
+        state.online = Math.max(1, active);
+        renderStats();
+      });
+    }
+
     function subscribeData() {
       if (!useCloud) {
         state.messages = JSON.parse(localStorage.getItem(KEYS.localMsgs) || "[]");
@@ -858,7 +926,7 @@
 
     function renderFeed() {
       const q = state.search.trim().toLowerCase();
-      let list = state.messages.filter((m) => {
+      const list = state.messages.filter((m) => {
         const isMine = state.myIds.has(m.id) || m.senderId === senderId;
         if (state.view === "mine" && !isMine) return false;
         if (!q) return true;
@@ -893,6 +961,7 @@
     }
 
     function renderAll() {
+      renderStats();
       renderTopNames();
       renderBadge();
       renderFeed();
@@ -1063,6 +1132,7 @@
     });
 
     initTheme();
+    initPresenceAndVisitors();
     subscribeData();
   </script>
 </body>
